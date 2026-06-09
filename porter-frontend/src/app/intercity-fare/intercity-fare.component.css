@@ -1,0 +1,123 @@
+.fare-details-layout {
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.navbar {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  padding: 10px 20px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 22px;
+  color: #2b6ef2;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.fare-card {
+  width: 100%;
+  max-width: 500px;
+  background-color: #fff;
+  padding: 25px;
+  margin-top: 30px;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.fare-card h2 {
+  margin-bottom: 20px;
+}
+
+.fare-card p {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.book-button {
+  padding: 12px 25px;
+  background-color: #2b6ef2;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.book-button:hover {
+  background-color: #1a4fc2;
+}
+
+.success-message {
+  color: #0a8a0a;
+  font-weight: bold;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.error-message {
+  color: #d32f2f;
+  font-weight: bold;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.book-button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #0078d7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+.book-button:hover {
+  background-color: #005bb5;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 95%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+  font-family: Arial, sans-serif;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #2b6ef2;
+  text-decoration: none;
+
+}
+
+.nav-links a {
+  margin: 0 20px;
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #2b6ef2;
+}

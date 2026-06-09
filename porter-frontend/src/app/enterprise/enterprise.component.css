@@ -1,0 +1,1146 @@
+/* --- General Styles --- */
+body, .navbar, .porter-banner-container {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  background-color: #fff;
+  font-weight: bold;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+.logo { color: #2b6ef2; font-size: 22px; text-decoration: none; }
+.nav-links a { margin: 0 20px; text-decoration: none; color: #333; }
+.nav-links a:hover { color: #2b6ef2; }
+
+.navbar {
+  position: fixed;      /* keeps navbar at the top */
+  top: 0;
+  left: 0;
+  width: 95%;
+  z-index: 1000;        /* ensures it stays above all content */ /* or your navbar’s color */
+  color: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* optional for nice shadow */
+}
+/* Banner */
+.porter-banner-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #0b113a;
+  color: white;
+  padding: 80px 100px;
+  min-height: 400px;
+  position: relative;
+}
+
+/* Content Section */
+.content-section {
+  flex: 1;
+  max-width: 50%;
+  z-index: 2;
+}
+.enterprise-badge {
+  display: inline-block;
+  background-color: #2c325c;
+  padding: 5px 15px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 4px;
+}
+.content-section h1 {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.highlight-item { color: #ffb700; font-weight: 600; }
+
+/* Form Card */
+.form-card-wrapper { z-index: 10; padding-left: 50px; }
+.form-card {
+  background-color: white;
+  color: #333;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  width: 350px;
+  transition: transform 0.3s ease;
+}
+.form-card:hover { transform: translateY(-5px); }
+
+/* Input Styles */
+.input-group {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  padding: 0 10px;
+  background-color: #f9f9f9;
+  transition: border 0.3s ease, background 0.3s ease;
+}
+.input-group:focus-within { border-color: #2b6ef2; background-color: #fff; }
+.input-group i { color: #888; margin-right: 10px; font-size: 18px; }
+.input-group input {
+  flex-grow: 1;
+  border: none;
+  padding: 12px 0;
+  font-size: 16px;
+  outline: none;
+  background: transparent;
+}
+
+/* Submit Button */
+.submit-button {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 6px;
+  background-color: #2b6ef2;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.submit-button:hover { background-color: #1f4ec7; }
+
+/* Feedback Messages */
+.success-message { color: green; font-weight: bold; margin-top: 10px; }
+.error-message { color: red; font-weight: bold; margin-top: 10px; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .porter-banner-container { flex-direction: column; padding: 60px 40px; text-align: center; }
+  .content-section { max-width: 100%; margin-bottom: 40px; }
+  .form-card-wrapper { padding-left: 0; width: 100%; display: flex; justify-content: center; }
+  .form-card { width: 100%; max-width: 380px; }
+}
+@media (max-width: 600px) {
+  .navbar { padding: 15px 20px; flex-wrap: wrap; }
+  .nav-links { display: none; }
+  .porter-banner-container { padding: 40px 20px; }
+  .content-section h1 { font-size: 26px; }
+}
+
+/* --- Global & Container Styles --- */
+/* Set the component's host container background and font properties */
+:host {
+    display: block; /* Ensures the host element occupies space */
+    background-color: #11111f; /* Darker background color */
+    color: #e0e0e0; /* Light text */
+    font-family: Arial, sans-serif; /* Set font-family */
+    padding-bottom: 40px; /* Add padding to the bottom of the component */
+}
+
+.main-dashboard-wrapper {
+    padding: 40px 20px 0 20px; /* Top/side padding, no bottom padding here */
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.main-title {
+    color: #ffffff;
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+
+.dashboard-section, .dashboard-section-controls {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background-color: #2c2c44; /* Slightly lighter card background */
+    border-radius: 12px;
+    padding: 30px;
+    flex: 1; 
+    min-width: 400px; 
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.card h2 {
+    color: #ffffff;
+    margin-top: 0;
+    font-size: 1.4em;
+    font-weight: 600;
+}
+
+.card-subtitle {
+    color: #a0a0c0;
+    font-size: 0.9em;
+    margin-bottom: 25px;
+}
+
+/* --- TRIP DETAILS Card Styling --- */
+.trip-details-content {
+    background-color: #383852; 
+    padding: 15px 20px;
+    border-radius: 8px;
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #4a4a6e;
+    padding-bottom: 10px;
+    margin-bottom: 5px;
+}
+
+.header-row h3 {
+    margin: 0;
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+.export-link {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+/* Trip Table Layout (CSS Grid for column structure) */
+.trip-table > * {
+    display: grid;
+    grid-template-columns: 100px 1fr 1fr 100px 70px;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 0.9em;
+}
+
+.table-header {
+    color: #a0a0c0;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-bottom: 1px solid #4a4a6e;
+}
+
+.trip-row {
+    border-bottom: 1px solid #4a4a6e;
+    cursor: pointer;
+}
+
+.trip-row.expanded {
+    grid-template-columns: 1fr; 
+    padding-bottom: 0;
+}
+
+.table-icon-col {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Status Badges */
+.col-status {
+    text-align: center;
+}
+
+.status-completed {
+    background-color: #387038;
+    color: #a3e9a4;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.status-in-progress {
+    background-color: #8c7038;
+    color: #ffe082;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+/* Expanded Details */
+.expanded-details {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    margin-top: -8px; 
+    grid-column: 1 / -1;
+}
+
+.pickup-dropoff {
+    flex: 2;
+    padding-right: 20px;
+    border-right: 1px dashed #4a4a6e; 
+}
+
+.receiver-distance {
+    flex: 1;
+    padding-left: 20px;
+    text-align: left;
+}
+
+.location {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+.location p {
+    margin: 0;
+    font-size: 0.85em;
+    color: #c0c0d0;
+}
+
+.location::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.pickup::before {
+    background-color: #5cb85c;
+}
+
+.dropoff::before {
+    background-color: #d9534f;
+}
+
+.time {
+    display: block;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 3px;
+    font-size: 0.9em;
+}
+
+.detail-label {
+    color: #a0a0c0;
+    margin-bottom: 3px;
+    font-size: 0.8em;
+    text-transform: uppercase;
+}
+
+.detail-value {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+
+/* --- PAYMENTS Card Styling --- */
+.payments-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.review-booking-box {
+    background-color: #ffffff;
+    color: #333;
+    padding: 20px;
+    border-radius: 8px;
+    flex-grow: 1;
+}
+
+.back-link {
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #666;
+    font-size: 0.95em;
+}
+
+.arrow {
+    font-size: 1.2em;
+    margin-right: 5px;
+}
+
+.booking-item {
+    display: flex;
+    align-items: center;
+    background-color: #f7f7f7;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.vehicle-image-placeholder {
+    width: 80px;
+    height: 60px;
+    background: url('https://via.placeholder.com/80x60/d0eaff/555555?text=Tata+Ace') no-repeat center center/cover;
+    border-radius: 4px;
+    margin-right: 15px;
+}
+
+.vehicle-details {
+    line-height: 1.4;
+}
+
+.vehicle-name {
+    font-weight: bold;
+    margin: 0;
+    color: #333;
+}
+
+.view-link {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 0.85em;
+}
+
+.payment-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.payment-info {
+    display: flex;
+    align-items: center;
+}
+
+.payment-icon-placeholder {
+    width: 40px;
+    height: 40px;
+    background-color: #e0e0e0;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.payment-text {
+    text-align: left;
+}
+.method, .corporation {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+.method {
+    color: #666;
+}
+
+.corporation {
+    font-weight: bold;
+}
+
+.payment-amount {
+    text-align: right;
+}
+
+.payment-amount .amount {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+    display: block;
+    line-height: 1;
+}
+
+.book-now-button {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* --- WALLET Control Card Styling --- */
+.wallet-content {
+    background-color: #ffffff;
+    color: #333;
+    padding: 30px 40px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.wallet-icon {
+    width: 60px;
+    height: 60px;
+    fill: #6a86e9; 
+    margin-bottom: 10px;
+}
+
+.current-label {
+    color: #666;
+    font-size: 0.8em;
+    font-weight: 500;
+    margin: 0;
+}
+
+.amount {
+    font-size: 2.5em;
+    font-weight: 700;
+    margin: 5px 0 20px 0;
+}
+
+.status-sufficient {
+    color: #5cb85c;
+    font-weight: 600;
+    margin: 0;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.recharge-tip {
+    color: #666;
+    font-size: 0.9em;
+    margin: 5px 0 25px 0;
+}
+
+.recharge-button {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* --- MULTI-USER Access Card Styling --- */
+.employee-details-box {
+    background-color: #ffffff;
+    color: #333;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.employee-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #007bff;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.active-tab {
+    font-weight: 600;
+    font-size: 1em;
+    color: #333;
+}
+
+.add-employee-link {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+/* Employee Table Layout (CSS Grid) */
+.employee-table {
+    display: flex;
+    flex-direction: column;
+}
+
+.table-header, .employee-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.5fr 80px;
+    align-items: center;
+    padding: 12px 0;
+    font-size: 0.9em;
+}
+
+.table-header {
+    color: #666;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.employee-row {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.col-phone, .col-email {
+    color: #888;
+}
+
+.col-email {
+    font-size: 0.85em;
+}
+
+/* Custom Toggle Switch (Status) */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 45px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: #5cb85c;
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+.slider.round {
+    border-radius: 24px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 1100px) {
+    .dashboard-section, .dashboard-section-controls {
+        flex-direction: column;
+    }
+    
+    .card {
+        min-width: unset;
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .trip-table > * {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+    .table-header .col-vehicle, .table-header .col-status { display: none; }
+    .trip-row .col-vehicle, .trip-row .col-status { display: none; }
+    .trip-row.expanded { grid-template-columns: 1fr; }
+
+    .expanded-details { flex-direction: column; }
+    .pickup-dropoff { border-right: none; padding-right: 0; margin-bottom: 15px; border-bottom: 1px dashed #4a4a6e; padding-bottom: 15px; }
+    .receiver-distance { padding-left: 0; }
+
+    .employee-row, .table-header {
+        grid-template-columns: 1fr 1fr 50px;
+    }
+    .col-email { display: none; }
+}
+/* Container Styles (Assuming this is integrated into a larger page) */
+.testimonials-section {
+    background-color: #0d0d0d; /* Very dark background */
+    color: #ffffff; /* White text for contrast */
+    padding: 80px 40px;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 1.5em;
+    font-weight: 500;
+    margin-bottom: 60px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Testimonials Container (Flexbox for 3 columns) */
+.testimonials-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px; /* Space between testimonials */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Individual Testimonial Card Styling */
+.testimonial-card {
+    flex: 1; /* Makes all cards take equal space */
+    padding: 0 15px;
+    text-align: center; /* Center content within each card column */
+}
+
+.role {
+    font-size: 1em;
+    font-weight: bold;
+    margin: 0 0 2px 0;
+}
+
+.company {
+    font-size: 0.9em;
+    color: #b0b0b0; /* Slightly greyed out for company role */
+    margin: 0 0 20px 0;
+}
+
+.quote {
+    font-size: 1.1em;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    font-style: italic; /* Quotes are italic */
+    color: #e0e0e0; /* Slightly off-white for the quote text */
+    text-align: left; /* Quotes are left-aligned, matching the image */
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 900px) {
+    .testimonials-container {
+        flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    }
+
+    .testimonial-card {
+        flex-basis: 100%; /* Each testimonial takes up the full width */
+        margin-bottom: 40px;
+        max-width: 500px; /* Max width for readability on small screens */
+    }
+}
+
+.main-footer {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 60px 20px 40px;
+    font-family: 'Arial', sans-serif;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr; /* Branding | Company | Support | Countries */
+    gap: 40px;
+}
+
+/* Base Column Styling */
+.footer-col {
+    margin-bottom: 0;
+}
+
+/* ---------------- Branding Column ---------------- */
+.branding-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-logo {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.footer-logo sup {
+    font-size: 0.5em;
+    vertical-align: super;
+}
+
+.footer-divider {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+    margin: 10px 0 20px;
+}
+
+.follow-text {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    transition: background-color 0.2s;
+}
+
+.social-icon:hover {
+    background-color: #2b6ef2; /* Primary color highlight */
+}
+
+/* App Download Area */
+.app-download-area {
+    display: flex;
+    flex-direction: column;
+}
+
+.app-cta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.app-icon {
+    width: 30px;
+    height: 30px;
+    background-color: #2b6ef2; 
+    border-radius: 6px;
+}
+
+.download-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.scan-text {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.qr-code-placeholder {
+    width: 140px;
+    height: 140px;
+    background-color: #fff; 
+    border: 5px solid #fff;
+}
+
+/* ---------------- Link and Support Columns ---------------- */
+.col-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.link-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 40px;
+}
+
+.link-list li {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.link-list a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.link-list a:hover {
+    color: #2b6ef2; /* Primary color hover */
+}
+
+/* ---------------- Countries Column ---------------- */
+.countries-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.city-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for desktop */
+    gap: 10px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------------- Responsive Design ---------------- */
+
+/* Tablet Layout */
+@media (max-width: 1024px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns */
+        gap: 30px;
+    }
+    .city-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile Layout */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr; /* stack vertically */
+        gap: 20px;
+    }
+    
+    .branding-col {
+        text-align: center;
+    }
+    .footer-divider {
+        margin: 10px auto 20px;
+    }
+    .social-links {
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+    .app-cta {
+        justify-content: center;
+    }
+    .qr-code-placeholder {
+        margin: 0 auto 30px;
+    }
+
+    .col-title {
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+    .link-list {
+        margin-bottom: 20px;
+    }
+}
+
+/* Small Mobile Layout */
+@media (max-width: 480px) {
+    .city-list {
+        grid-template-columns: repeat(1, 1fr); /* 1 column for small phones */
+    }
+}
+
+/* --- Client Section Layout --- */
+.clients-section {
+  text-align: center;
+  padding: 50px 0;
+  background-color: #fff; /* Ensure a clean white background */
+  font-family: Arial, sans-serif;
+}
+
+.clients-section h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 40px;
+  color: #222;
+}
+
+/* --- Carousel Setup --- */
+.logo-carousel-container {
+  /* Hides the duplicate logos and the overflow of the scrolling track */
+  overflow: hidden; 
+  white-space: nowrap; /* Keeps all slides on one line */
+  margin: 0 auto;
+  padding: 20px 0;
+  /* Visual boundary to match the image's edges */
+  border-top: 0px solid #f0f0f0; 
+  border-bottom: 0px solid #f0f0f0;
+}
+
+.logo-carousel-track {
+  /* Use flexbox to align logos horizontally */
+  display: flex;
+  
+  /* Apply the animation */
+  animation: scroll-left 50s linear infinite; /* 50 seconds for one full loop */
+}
+
+/* Pause animation on hover */
+.logo-carousel-container:hover .logo-carousel-track {
+  animation-play-state: paused;
+}
+
+/* --- Individual Logo Slide --- */
+.logo-slide {
+  /* Ensures each slide takes up a fixed space */
+  flex-shrink: 0; 
+  width: 180px; /* Adjust width to fit the number of logos in view */
+  height: 100px; /* Standard height for all slides */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 20px; /* Space between logos */
+}
+
+.logo-slide img {
+  /* Ensures logos fit within the slide container */
+  max-width: 100%;
+  max-height: 100%;
+  /* Optional: Apply grayscale for a more uniform look until hover */
+  filter: grayscale(0%); /* Set to 100% for grayscale effect */
+  opacity: 1;
+  object-fit: contain;
+  transition: opacity 0.3s;
+}
+
+/* --- The Magic: CSS Animation Keyframes --- */
+@keyframes scroll-left {
+  /* The track contains two sets of logos (12 slides total).
+    The animation translates the track exactly half of its total width (50%) 
+    to loop seamlessly from the end of the first set to the start of the second set.
+  */
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    /* Translate by -50% to move exactly one full set of logos off-screen */
+    transform: translateX(-50%);
+  }
+}
+
+.profile-icon-large {
+  font-size: 4rem;
+  color: #2b6ef2;
+  margin-bottom: 15px;
+}
+
+
+/* Overlay Background */
+.profile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.7); /* soft dark overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Card Container */
+.profile-card {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 340px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  position: relative;
+  animation: slideUp 0.3s ease-in-out;
+}
+
+/* Profile Title */
+.profile-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+/* User Info */
+.profile-card p {
+  font-size: 1rem;
+  color: #475569;
+  margin: 6px 0;
+}
+
+/* Navbar Profile Link */
+.profile-title {
+  cursor: pointer;
+  color: #2b6ef2;
+  font-weight: 600;
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px; /* spacing for optional icon */
+}
+
+.profile-title:hover {
+  color: #1e54b5;
+  transform: scale(1.05);
+  text-decoration: underline;
+}
+
+
+/* Buttons */
+.profile-card button {
+  margin-top: 15px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.profile-img-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0px;
+}
+
+.profile-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #2b6ef2;
+}
+
+/* Logout Button */
+.logout-btn {
+  background-color: #2563eb;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.logout-btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* Close Button */
+.close-btn {
+  background-color: #e5e7eb;
+  color: #111827;
+  margin-left: 10px;
+}
+
+.close-btn:hover {
+  background-color: #d1d5db;
+}
+
+/* Animation Effects */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

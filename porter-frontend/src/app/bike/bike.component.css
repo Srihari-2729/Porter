@@ -1,0 +1,1284 @@
+/* --- Global Styles & Font Family --- */
+.booking-component-layout {
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+    width: 100%;
+}
+
+* {
+    box-sizing: border-box; 
+}
+
+/* --- Navbar --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 60px;
+    background-color: #fff;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+.navbar {
+  position: fixed;      /* keeps navbar at the top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;        /* ensures it stays above all content */ /* or your navbar’s color */
+  color: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* optional for nice shadow */
+}
+.logo {
+    color: #2b6ef2;
+    font-size: 22px;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.nav-links a {
+    margin: 0 20px;
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+}
+
+.nav-links a:hover {
+    color: #2b6ef2;
+}
+
+/* --- Main Banner Area --- */
+.main-banner-area {
+    position: relative;
+    background-image: url('https://nest-platform-assets.porter.in/hyderabad_city_banner_a524af8ead/hyderabad_city_banner_a524af8ead.webp'); /* add your bike banner */
+    background-size: cover;
+    background-position: center 40%;
+    min-height: 550px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 5;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: flex-start;
+    padding: 60px 15px;
+    text-align: center;
+}
+
+.banner-title {
+    font-size: 30px;
+    font-weight: 700;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.banner-subtitle {
+    font-size: 14px;
+    max-width: 650px;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+/* --- Booking Form Card --- */
+.booking-form-card {
+    position: absolute;
+    bottom: 100px; 
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    width: 90%;
+    max-width: 1200px;
+}
+
+.input-fields-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-label {
+    font-size: 13px;
+    color: black;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 8px 0;
+    border: none;
+    border-bottom: 1px solid #ccc;
+    font-size: 15px;
+    color: #333;
+    outline: none;
+}
+
+.input-group input::placeholder {
+    color: #aaa;
+}
+
+/* Estimate Button */
+.estimate-button {
+    flex-shrink: 0;
+    width: 200px;
+    padding: 0 15px;
+    margin-top: 18px;
+    border: none;
+    border-radius: 4px;
+    background-color: #2b6ef2;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.estimate-button i {
+    margin-left: 8px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+    .navbar { padding: 15px 20px; }
+    .banner-title { font-size: 32px; }
+    .banner-subtitle { font-size: 16px; }
+    .booking-form-card { padding: 15px; bottom: 50px; width: 95%; }
+    .input-fields-row { flex-wrap: wrap; gap: 10px; }
+    .input-group { flex: 1 1 calc(50% - 10px); }
+    .estimate-button { flex: 1 1 100%; height: 48px; margin-top: 10px; }
+}
+
+@media (max-width: 600px) {
+    .navbar { padding: 15px 10px; }
+    .nav-links { display: none; }
+    .main-banner-area { min-height: 400px; padding: 30px 10px; }
+    .banner-title { font-size: 26px; margin-top: 20px; }
+    .banner-subtitle { font-size: 14px; max-width: 90%; }
+    .booking-form-card { bottom: 20px; padding: 10px; width: 95%; }
+    .input-fields-row { flex-direction: column; gap: 15px; }
+    .input-group { flex: 1 1 100%; }
+    .estimate-button { height: 45px; }
+}
+
+
+/* --- Section and Title --- */
+.two-wheeler-section {
+    background-color: #f7f7fa; /* Light background color matching the image */
+    font-family: Arial, sans-serif;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+/* --- Vehicle Card Container --- */
+.vehicle-card-container {
+    display: flex;
+    justify-content: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.vehicle-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    gap: 30px;
+    text-align: left;
+    max-width: 700px;
+}
+
+/* --- Illustration and Dimensions (Left Side) --- */
+.illustration-details {
+    flex-shrink: 0;
+    position: relative;
+    padding-right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 250px;
+}
+
+.illustration-details img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Dimension Text Styles */
+.dimension-vertical {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%) rotate(-90deg);
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #666;
+    transform-origin: left;
+}
+
+.dimension-horizontal {
+    position: absolute;
+    top: 10px;
+    right: 0;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #666;
+}
+
+/* --- Text Details (Right Side) --- */
+.details-text {
+    flex-grow: 1;
+}
+
+.vehicle-name {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+    margin: 0 0 10px 0;
+}
+
+/* Load Capacity Badge */
+.load-capacity {
+    display: flex;
+    align-items: center;
+    background-color: #e0e6f7; /* Light blue/grey background for the badge */
+    color: #333;
+    padding: 5px 10px;
+    border-radius: 4px;
+    width: fit-content;
+    font-size: 0.9em;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.load-icon {
+    /* Placeholder for the sack/luggage icon */
+    width: 12px;
+    height: 12px;
+    background-color: #333;
+    border-radius: 2px;
+    margin-right: 8px;
+    display: inline-block;
+}
+
+.price-info {
+    font-size: 1.1em;
+    color: #333;
+    margin: 0 0 10px 0;
+}
+
+.fare-amount {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+    /* Ensure no extra margin/padding from the bold text */
+}
+
+.disclaimer-text {
+    font-size: 0.9em;
+    line-height: 1.5;
+    color: #666;
+    margin: 0 0 20px 0;
+}
+
+.know-more-link {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95em;
+    border-bottom: 1px dashed #007bff;
+    padding-bottom: 2px;
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 700px) {
+    .vehicle-card {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .illustration-details {
+        padding-right: 0;
+        width: 100%;
+        max-width: 300px;
+        margin-bottom: 20px;
+    }
+
+    .dimension-vertical, .dimension-horizontal {
+        /* Hide dimensions on small screens for cleaner layout */
+        display: none;
+    }
+    
+    .load-capacity {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .disclaimer-text {
+        text-align: left; /* Keep long text readable */
+    }
+}
+
+/* --- Section and Title --- */
+.why-choose-section {
+    background-color: #fcfcfc; /* Very light, off-white background */
+    font-family: Arial, sans-serif;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 1.8em;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 60px;
+}
+
+/* --- Reasons Grid Container --- */
+.reasons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns of equal width */
+    gap: 40px;
+    max-width: 900px; /* Limit the width for readability */
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* --- Individual Reason Item --- */
+.reason-item {
+    padding: 0 10px;
+}
+
+.reason-title {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #333;
+    margin: 0 0 8px 0;
+}
+
+.reason-description {
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: #666;
+    margin: 0;
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 650px) {
+    .reasons-grid {
+        grid-template-columns: 1fr; /* One column on small screens */
+        gap: 30px;
+    }
+    
+    .reason-item {
+        text-align: center;
+    }
+}
+
+/* --- Global Styles for the Wrapper --- */
+.app-download-page {
+    background-color: #ffffff; /* Main page background */
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+/* --- Top Section: QR Code CTA --- */
+.cta-section {
+    /* Subtle blue/pink gradient background */
+    background: linear-gradient(135deg, #e6f0ff 0%, #fff0f5 100%); 
+    padding: 60px 20px;
+    margin-bottom: 80px;
+    border-radius: 4px; /* Slight rounding on the container */
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-title {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.cta-subtitle {
+    font-size: 1em;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.qr-code-container img {
+    width: 150px;
+    height: 150px;
+    display: block;
+    margin: 0 auto;
+    border: 5px solid #ffffff; /* White border around QR code */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.cta-scan-text {
+    font-size: 0.9em;
+    color: #333;
+    margin-top: 15px;
+}
+
+/* --- Bottom Section: Other Services --- */
+.services-section {
+    padding-bottom: 80px;
+}
+
+.section-title {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+.services-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Individual Service Card Styling */
+.service-card {
+    flex: 1;
+    background-color: #f0f4ff; /* Very light blue background for cards */
+    border-radius: 8px;
+    padding: 30px 15px;
+    max-width: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.service-icon-placeholder img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.service-name {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #333;
+    margin: 0 0 15px 0;
+}
+
+.service-link {
+    background-color: #007bff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+}
+
+.arrow-icon {
+    color: #ffffff;
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 768px) {
+    .services-container {
+        flex-wrap: wrap;
+        padding: 0 20px;
+    }
+
+    .service-card {
+        flex-basis: 45%; /* Two cards per row */
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 500px) {
+    .service-card {
+        flex-basis: 100%; /* One card per row on very small screens */
+        max-width: 350px;
+    }
+}
+
+
+/*
+ * --- FAQ Section Styling ---
+ */
+.faq-section {
+    background-color: var(--color-background-light); /* Light background matching the top of the page */
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.faq-header {
+    margin-bottom: 50px;
+    font-family: Arial, sans-serif;
+}
+
+.faq-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-bottom: 10px;
+}
+
+.faq-header p {
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.faq-item {
+    border-bottom: 1px solid #ddd;
+    transition: background-color 0.2s;
+}
+
+.faq-item:first-child {
+    border-top: 1px solid #ddd;
+}
+
+/* Question Button Styling */
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--color-text-dark);
+    text-align: left;
+    transition: color 0.2s;
+}
+
+.faq-question:hover {
+    color: var(--color-primary);
+}
+
+/* Icon Styling (The Down Arrow) */
+.faq-icon {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--color-text-light);
+    transform: rotate(0deg);
+    transition: transform 0.3s ease;
+}
+
+/* State for Active/Open Question (Requires JS to apply 'active' class) */
+.faq-item.active .faq-question .faq-icon {
+    transform: rotate(180deg);
+}
+
+.faq-item.active .faq-question {
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+/* Answer Content Styling */
+.faq-answer {
+    /* Initially hide the answer */
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 0;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+    font-family: Arial, sans-serif;
+}
+
+.faq-item.active .faq-answer {
+    /* When active, expand the answer */
+    max-height: 200px; /* Needs to be larger than content height */
+    padding: 0 0 20px 0;
+    font-family: Arial, sans-serif;
+}
+
+.faq-answer p {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    padding-right: 30px; /* Space for the icon */
+    line-height: 1.5;
+    font-family: Arial, sans-serif;
+}
+
+/* --- Responsive Adjustments for FAQ --- */
+@media (max-width: 768px) {
+    .faq-section {
+        padding: 50px 15px;
+    }
+    .faq-header h2 {
+        font-size: 2rem;
+    }
+    .faq-question {
+        font-size: 1rem;
+        padding: 15px 0;
+    }
+    .faq-answer p {
+        font-size: 0.95rem;
+    }
+}
+
+/* Add these styles to your existing FAQ CSS in styles.css */
+
+.faq-answer p {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    padding-right: 30px; 
+    line-height: 1.5;
+    /* Spacing for multiple paragraphs inside an answer */
+    margin-bottom: 15px; 
+}
+
+.faq-answer p:last-child {
+    margin-bottom: 0;
+}
+
+.faq-answer ul, .faq-answer ol {
+    padding-left: 40px; /* Standard list indentation */
+    margin-bottom: 15px;
+    font-size: 1rem;
+    color: var(--color-text-light);
+}
+
+.faq-answer ul li, .faq-answer ol li {
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+/* Ensure the full height for the longest answer (Prohibited Items) is accommodated for smooth transition */
+/* We need to increase the maximum height value for the transition to work */
+.faq-item.active .faq-answer {
+    /* Set a large enough max-height to handle the longest list without clipping */
+    max-height: 1200px; 
+    padding: 0 0 20px 0;
+}
+
+/*
+ * --- Footer Section Styling ---
+ */
+/* ---------------- Footer Base ---------------- */
+.main-footer {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 60px 20px 40px;
+    font-family: 'Arial', sans-serif;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr; /* Branding | Company | Support | Countries */
+    gap: 40px;
+}
+
+/* Base Column Styling */
+.footer-col {
+    margin-bottom: 0;
+}
+
+/* ---------------- Branding Column ---------------- */
+.branding-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-logo {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.footer-logo sup {
+    font-size: 0.5em;
+    vertical-align: super;
+}
+
+.footer-divider {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    width: 100%;
+    margin: 10px 0 20px;
+}
+
+.follow-text {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    transition: background-color 0.2s;
+}
+
+.social-icon:hover {
+    background-color: #2b6ef2; /* Primary color highlight */
+}
+
+/* App Download Area */
+.app-download-area {
+    display: flex;
+    flex-direction: column;
+}
+
+.app-cta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.app-icon {
+    width: 30px;
+    height: 30px;
+    background-color: #2b6ef2; 
+    border-radius: 6px;
+}
+
+.download-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.scan-text {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.qr-code-placeholder {
+    width: 140px;
+    height: 140px;
+    background-color: #fff; 
+    border: 5px solid #fff;
+}
+
+/* ---------------- Link and Support Columns ---------------- */
+.col-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.link-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 40px;
+}
+
+.link-list li {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.link-list a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.link-list a:hover {
+    color: #2b6ef2; /* Primary color hover */
+}
+
+/* ---------------- Countries Column ---------------- */
+.countries-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.city-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for desktop */
+    gap: 10px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------------- Responsive Design ---------------- */
+
+/* Tablet Layout */
+@media (max-width: 1024px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns */
+        gap: 30px;
+    }
+    .city-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile Layout */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr; /* stack vertically */
+        gap: 20px;
+    }
+    
+    .branding-col {
+        text-align: center;
+    }
+    .footer-divider {
+        margin: 10px auto 20px;
+    }
+    .social-links {
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+    .app-cta {
+        justify-content: center;
+    }
+    .qr-code-placeholder {
+        margin: 0 auto 30px;
+    }
+
+    .col-title {
+        margin-top: 20px;
+        margin-bottom: 10px;
+    }
+    .link-list {
+        margin-bottom: 20px;
+    }
+}
+
+/* Small Mobile Layout */
+@media (max-width: 480px) {
+    .city-list {
+        grid-template-columns: repeat(1, 1fr); /* 1 column for small phones */
+    }
+}
+
+
+/* Responsive adjustment for list padding on smaller screens */
+@media (max-width: 600px) {
+    .faq-answer ul, .faq-answer ol {
+        padding-left: 20px;
+    }
+}
+
+.profile-icon-large {
+  font-size: 4rem;
+  color: #2b6ef2;
+  margin-bottom: 15px;
+}
+
+
+/* Overlay Background */
+.profile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.7); /* soft dark overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Card Container */
+.profile-card {
+  background: #ffffff;
+  border-radius: 16px;
+  width: 340px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  position: relative;
+  animation: slideUp 0.3s ease-in-out;
+}
+
+/* Profile Title */
+.profile-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 10px;
+}
+
+/* User Info */
+.profile-card p {
+  font-size: 1rem;
+  color: #475569;
+  margin: 6px 0;
+}
+
+/* Navbar Profile Link */
+.profile-title {
+  cursor: pointer;
+  color: #2b6ef2;
+  font-weight: 600;
+  transition: color 0.3s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px; /* spacing for optional icon */
+}
+
+.profile-title:hover {
+  color: #1e54b5;
+  transform: scale(1.05);
+  text-decoration: underline;
+}
+
+
+/* Buttons */
+.profile-card button {
+  margin-top: 15px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.profile-img-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0px;
+}
+
+.profile-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #2b6ef2;
+}
+
+/* Logout Button */
+.logout-btn {
+  background-color: #2563eb;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.logout-btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* Close Button */
+.close-btn {
+  background-color: #e5e7eb;
+  color: #111827;
+  margin-left: 10px;
+}
+
+.close-btn:hover {
+  background-color: #d1d5db;
+}
+
+/* Animation Effects */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Error text styling */
+.error-text {
+  color: #e63946;              /* Bright red for visibility */
+  font-size: 13px;             /* Slightly smaller than input text */
+  margin-top: 4px;             /* Small spacing below input field */
+  font-weight: 500;            /* Medium weight for emphasis */
+  animation: fadeIn 0.3s ease; /* Smooth appearance */
+}
+
+/* Optional: red border highlight for invalid inputs */
+input.ng-invalid.ng-touched,
+select.ng-invalid.ng-touched,
+input.ng-invalid.ng-dirty,
+select.ng-invalid.ng-dirty {
+  border-color: #e63946;
+  box-shadow: 0 0 4px rgba(230, 57, 70, 0.3);
+}
+
+/* Fade-in animation for smoother UX */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.overlay-content {
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.overlay-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.overlay-content h3 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.address-select {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.overlay-btn {
+  background: #007bff;
+  border: none;
+  color: white;
+  font-size: 18px;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.error-text {
+  color: red;
+  font-size: 12px;
+}
+
+
+/* Overlay Background */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 15, 15, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Overlay Card */
+.overlay-content {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
+  width: 400px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  animation: slideUp 0.3s ease-out;
+}
+
+.overlay-content h3 {
+  text-align: center;
+  color: #222;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+}
+
+/* Inputs & Dropdowns */
+.overlay-content input,
+.overlay-content select {
+  width: 100%;
+  margin: 10px 0;
+  padding: 0.8rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+  background-color: #fafafa;
+  transition: all 0.3s ease;
+}
+
+.overlay-content input:focus,
+.overlay-content select:focus {
+  border-color: #007bff;
+  background-color: #fff;
+  box-shadow: 0 0 6px rgba(0, 123, 255, 0.3);
+  outline: none;
+}
+
+/* Overlay Buttons */
+.overlay-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.4rem;
+}
+
+.save-btn,
+.cancel-btn {
+  width: 48%;
+  padding: 0.8rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Save Button */
+.save-btn {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: white;
+}
+
+.save-btn:hover {
+  background: linear-gradient(135deg, #0056b3, #003d80);
+  transform: translateY(-1px);
+}
+
+/* Cancel Button */
+.cancel-btn {
+  background-color: #f2f2f2;
+  color: #444;
+}
+
+.cancel-btn:hover {
+  background-color: #e0e0e0;
+  transform: translateY(-1px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.save_btn,
+.cancel_btn {
+  width: 48%;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Save Button Styling */
+.save_btn {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.25);
+}
+
+.save_btn:hover {
+  background: linear-gradient(135deg, #0056b3, #00408f);
+  box-shadow: 0 6px 14px rgba(0, 123, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Cancel Button Styling */
+.cancel_btn {
+  background: #f2f2f2;
+  color: #444;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cancel_btn:hover {
+  background: #e0e0e0;
+  color: #222;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+

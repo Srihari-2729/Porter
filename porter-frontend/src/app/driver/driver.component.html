@@ -1,0 +1,474 @@
+<div class="driver-component-layout">
+
+  <nav class="navbar" >
+  <a routerLink="/" class="logo">PORTER</a>
+  <div class="hamburger" (click)="menuOpen = !menuOpen">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="nav-links" [class.active]="menuOpen">
+    <a routerLink="/enterprise">For Enterprise</a>
+    <a routerLink="/driver">Driver Partner</a>
+    <a routerLink="/support">Support</a>
+
+    <ng-container *ngIf="loggedIn">
+      <a class="profile-title" (click)="showProfile = !showProfile">Profile</a>
+    </ng-container>
+  </div>
+
+</nav>
+
+<div class="profile-overlay" *ngIf="showProfile">
+  <div class="profile-card">
+    <!-- Profile Icon -->
+    <div class="profile-img-container">
+      <img src="profile-img.png" alt="Profile Icon" class="profile-img">
+    </div>
+
+    <!-- Profile Header -->
+    <h3 class="profile-title">Profile</h3>
+
+    <!-- User Info -->
+    <p><strong>Name:</strong> {{ user?.name }}</p>
+    <p><strong>Email:</strong> {{ user?.email }}</p>
+
+    <!-- Buttons -->
+    <div class="profile-buttons">
+      <button class="logout-btn" (click)="logout()">Logout</button>
+      <button class="close-btn" (click)="showProfile=false">Close</button>
+    </div>
+  </div>
+</div>
+
+  <div class="main-banner-container">
+
+    <!-- Banner Text -->
+    <div class="banner-text-content">
+      <h1 class="main-heading">Attach trucks or bikes!</h1>
+      <p class="sub-text">
+        Earn money by delivering goods, courier, and packages. Get a part-time or full-time delivery job.
+      </p>
+    </div>
+
+    <!-- Form Card -->
+    <div class="form-card-wrapper">
+  <div class="form-card">
+    <h2 class="form-title">Attach Vehicle Now</h2>
+
+    <form #driverForm="ngForm" (submit)="submitDriver($event)">
+      <!-- Name -->
+      <div class="input-field">
+        <input type="text" [(ngModel)]="name" name="name" placeholder="Name" required #nameField="ngModel">
+        <small class="error-text" *ngIf="nameField.invalid && driverForm.submitted">
+          Name is required.
+        </small>
+      </div>
+
+      <!-- Phone -->
+      <div class="input-field">
+        <input type="tel" [(ngModel)]="phone_number" name="phone_number" placeholder="Mobile Number" required pattern="^[6-9]\\d{9}$" #phoneField="ngModel">
+        <small class="error-text" *ngIf="phoneField.invalid && driverForm.submitted">
+          Enter a valid 10-digit phone number.
+        </small>
+      </div>
+
+      <!-- Aadhaar -->
+      <div class="input-field">
+        <input
+          type="text"
+          [(ngModel)]="aadhar_number"
+          name="aadhar_number"
+          placeholder="Aadhaar Number"
+          pattern="^[0-9]{12}$"
+          title="Aadhaar must be exactly 12 digits"
+          required #aadharField="ngModel">
+          <small class="error-text" *ngIf="aadharField.invalid && driverForm.submitted">
+          Enter a valid 12-digit Aadhaar number.
+        </small>
+      </div>
+
+      <!-- RC Number -->
+      <div class="input-field">
+        <input
+          type="text"
+          [(ngModel)]="rc_number"
+          name="rc_number"
+          placeholder="RC Number (e.g. TS09AB1234)"
+          pattern="^[A-Z]{2}[0-9]{2}[A-Z]{1,2}[0-9]{4}$"
+          title="RC format example: TS09AB1234"
+          required #rcField="ngModel">
+          <small class="error-text" *ngIf="rcField.invalid && driverForm.submitted">
+          Enter a valid RC number (e.g. AP01AB1234).
+        </small>
+      </div>
+
+      <div class="input-field">
+        <input
+          type="text"
+          [(ngModel)]="license_number"
+          name="license_number"
+          placeholder="License Number (e.g. TS09 20240012345)"
+          required
+          pattern="^[A-Z]{2}[0-9]{2}\\s?[0-9]{11}$"
+          #licenseField="ngModel"
+        />
+        <small class="error-text" *ngIf="licenseField.invalid && driverForm.submitted">
+          Enter a valid license number (e.g. TS09 20240012345).
+        </small>
+      </div>
+
+      <!-- City and Vehicle -->
+      <div class="input-row">
+        <div class="input-field select-field">
+          <select [(ngModel)]="city" name="city" required #cityField="ngModel">
+            <option value="" disabled selected>City</option>
+            <option value="hyderabad">Hyderabad</option>
+            <option value="bangalore">Bangalore</option>
+            <option value="mumbai">Mumbai</option>
+            <option value="delhi">Delhi</option>
+          </select>
+          <small class="error-text" *ngIf="cityField.invalid && driverForm.submitted">
+            Please select a city.
+          </small>
+        </div>
+
+        <div class="input-field select-field">
+          <select [(ngModel)]="vehicle" name="vehicle" required #vehicleField="ngModel">
+            <option value="" disabled selected>Vehicle</option>
+            <option value="truck">Truck</option>
+            <option value="bike">Bike</option>
+          </select>
+          <small class="error-text" *ngIf="vehicleField.invalid && driverForm.submitted">
+            Please select a vehicle type.
+          </small>
+        </div>
+      </div>
+
+      <!-- Source -->
+      <div class="input-field select-field">
+        <select [(ngModel)]="source" name="source">
+          <option value="" disabled selected>Source</option>
+          <option value="google">Google</option>
+          <option value="referral">Referral</option>
+        </select>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="register-button">REGISTER</button>
+    </form>
+  </div>
+</div>
+
+
+  </div>
+</div>
+<div class="porter-advantage-section">
+    <h2 class="section-title"  class="section-title1">PORTER ADVANTAGE</h2>
+    
+    <div class="advantages-container">
+        
+        <div class="advantage-card">
+            <div class="illustration-placeholder">
+                <img src="Frame 2610601.png" alt="Regular Trips Illustration">
+            </div>
+            <h3 class="card-title">Regular Trips</h3>
+            <p class="card-description">
+                With our growing presence across multiple cities, we always have our hands full! This means you will never run out of trips.
+            </p>
+        </div>
+
+        <div class="advantage-card">
+            <div class="illustration-placeholder">
+                <img src="Frame 2610602.png" alt="Better Earning Illustration">
+            </div>
+            <h3 class="card-title">Better Earning</h3>
+            <p class="card-description">
+                Earn more by partnering with the best! Regular trips and efficient service can grow your earnings!
+            </p>
+        </div>
+
+        <div class="advantage-card">
+            <div class="illustration-placeholder">
+                <img src="price-img.png" alt="On-Time Payment Illustration">
+            </div>
+            <h3 class="card-title">On-Time Payment</h3>
+            <p class="card-description">
+                Be assured to receive all payments on time &amp; get the best in class support, when you attach mini truck with Porter.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="making-life-easy-section">
+    <h2 class="section-title" class="section-title2">MAKING YOUR LIFE EASY</h2>
+    
+    <div class="content-wrapper">
+        
+        <div class="illustration-column">
+            <div class="illustration-placeholder">
+                <img src="https://nest-platform-assets.porter.in/Driver_Experience_8502172acf.gif" class="img2" alt="Delivery Truck Illustration">
+            </div>
+        </div>
+
+        <div class="text-column">
+            <p>
+                Attach any of yours pickup, 2 wheeler, canter commercial vehicle if you got a pickup or canter commercial vehicle, you are good to go! With Porter, get a delivery job and deliver goods, packages, and courier. No more waiting on the stand Have a steady stream of trips with minimum assured income and added incentives, so that there is no waiting and idle time at the stand! No more bargaining.
+            </p>
+            <p>
+                **Standard Rates** The rates and calculation methods are standardized and completely transparent. No more wasting time in fixing the rates for every trip. **Hassle Free Navigation** With our GPS-based navigation you can drive anywhere across your city without worrying about the directions. Get real-time navigation assistance on the go!
+            </p>
+        </div>
+        
+    </div>
+</div>
+
+<div class="additional-benefits-section">
+    <h2 class="section-title" class="section-title1">Additional Benefits</h2>
+    
+    <div class="benefits-container">
+        
+        <div class="benefit-card">
+            <div class="illustration-placeholder">
+                <img src="img-4.png" alt="Health Care Assistance Illustration">
+            </div>
+            <h3 class="card-title">Health Care Assistance</h3>
+            <p class="card-description">
+                Get healthcare benefits for you and your family with mini truck attachment.
+            </p>
+        </div>
+
+        <div class="benefit-card">
+            <div class="illustration-placeholder">
+                <img src="img-6.png" alt="Insurance Illustration">
+            </div>
+            <h3 class="card-title">Insurance</h3>
+            <p class="card-description">
+                Save money with reduced annual maintenance and insurance costs on your vehicle.
+            </p>
+        </div>
+
+        <div class="benefit-card">
+            <div class="illustration-placeholder">
+                <img src="img-8.png" alt="Fuel Card Illustration">
+            </div>
+            <h3 class="card-title">Fuel card for Savings</h3>
+            <p class="card-description">
+                Save big on fuel costs with our smart fuel card and increase your profit margins!
+            </p>
+        </div>
+
+        <div class="benefit-card">
+            <div class="illustration-placeholder">
+                <img src="img-4.png" alt="Vehicle Discount Illustration">
+            </div>
+            <h3 class="card-title">Discount on Vehicle Purchase</h3>
+            <p class="card-description">
+                Get major discounts on purchase of new vehicles. Add to your fleet and grow your business!
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="life-changing-section">
+    <h2 class="section-title" class="section-title2">CHANGING LIFE OF PEOPLE</h2>
+    
+    <div class="testimonials-container">
+        
+        <div class="testimonial-profile-card">
+            <div class="profile-header">
+                <div class="avatar-placeholder">
+                    <img src="icon-1.jpg" alt="Krishna Avatar">
+                </div>
+                <div class="profile-info">
+                    <p class="name">Krishna</p>
+                    <p class="location">Hyderabad</p>
+                </div>
+            </div>
+            <blockquote class="quote">
+                Getting business at vehicle stand has become very tough today due to intense competition. But with Porter's partner driver app, transparent fare structure and standard pricing, my life has become easier. Now I don't worry about finding customers and getting payments.
+            </blockquote>
+        </div>
+
+        <div class="testimonial-profile-card">
+            <div class="profile-header">
+                <div class="avatar-placeholder">
+                    <img src="icon-1.jpg" alt="Umesh Avatar">
+                </div>
+                <div class="profile-info">
+                    <p class="name">Umesh</p>
+                    <p class="location">Bangalore</p>
+                </div>
+            </div>
+            <blockquote class="quote">
+                Earlier there were many restrictions on earnings because I got limited trips in market which were only from my known customers and to nearby places. I gave my truck on rent with Porter there are no such restrictions, there are a lot of orders throughout city. I enjoy being a part of Porter family.
+            </blockquote>
+        </div>
+
+        <div class="testimonial-profile-card">
+            <div class="profile-header">
+                <div class="avatar-placeholder">
+                    <img src="icon-1.jpg" alt="Birju Avatar">
+                </div>
+                <div class="profile-info">
+                    <p class="name">Birju</p>
+                    <p class="location">Chennai</p>
+                </div>
+            </div>
+            <blockquote class="quote">
+                I was new to Chennai and went ahead to attach my tata ace with Porter. Porter app's inbuilt map and navigational capability never made me feel new to city. Payment is done on time and their vendor helpdesk provides immediate solutions to all my issues.
+            </blockquote>
+        </div>
+
+    </div>
+</div>
+
+<section class="multiple-vehicles-section">
+    <h2 class="section-title">OWN MULTIPLE VEHICLES</h2>
+    <div class="content-wrapper">
+        
+        
+        <div class="main-content-row">
+            <div class="image-column">
+                <img src="https://nest-platform-assets.porter.in/own_multiple_vehicle_e71c2fb25e.jpeg" alt="Fleet owner standing in front of multiple vehicles" class="vehicle-illustration">
+            </div>
+
+            <div class="text-column">
+                <h3 class="column-title">OWN MULTIPLE VEHICLES</h3>
+                <p class="description">
+                    If you are a fleet owner and own multiple vehicles, keeping track of your vehicle fleet and 
+                    optimising their efficiency can be a huge challenge. Partner with Porter to boost your earnings 
+                    and manage your vehicles easily.
+                </p>
+                <a href="/driver" class="contact-button-link">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="faq-section">
+  <div class="faq-header">
+    <h2>Frequently Asked Questions</h2>
+    <p>In case you have more questions, feel free to reach out to us.</p>
+  </div>
+
+  <div class="faq-container">
+    <div class="faq-item" *ngFor="let faq of faqs">
+      <button class="faq-question" (click)="toggleFaq(faq)">
+        <span>{{ faq.question }}</span>
+        <span class="faq-icon" [class.active]="faq.open">↓</span>
+      </button>
+      <div class="faq-answer" [style.maxHeight]="faq.open ? '1500px' : '0'">
+        <div *ngFor="let paragraph of faq.answer">
+          <p>{{ paragraph }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-col branding-col">
+            <h3 class="footer-logo">PORTER<sup>®</sup></h3>
+            <hr class="footer-divider">
+
+            <p class="follow-text">Follow us on</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M14 11.5h2.5l-.475 2.5H14v7h-3v-7h-2v-2.5h2v-1.5c0-2.31 1.185-3.5 4-3.5h2v3h-2c-.93 0-1.5.57-1.5 1.5v1.5z"/></svg>
+                </a>
+                <a href="#" aria-label="Twitter" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M22.46 6c-.77.35-1.59.58-2.45.69.88-.53 1.54-1.37 1.85-2.36-.83.49-1.74.84-2.7.92-.78-.83-1.89-1.35-3.13-1.35-2.36 0-4.3 1.94-4.3 4.3 0 .34.04.67.11.99-3.57-.18-6.72-1.89-8.83-4.48-.37.64-.58 1.38-.58 2.16 0 1.49.76 2.81 1.91 3.58-.71-.02-1.37-.2-1.95-.5v.05c0 2.1 1.5 3.86 3.5 4.25-.37.1-.76.15-1.16.15-.28 0-.56-.03-.83-.07.56 1.74 2.17 3.01 4.1 3.05-1.48 1.16-3.34 1.86-5.38 1.86-.35 0-.7-.02-1.04-.06 1.93 1.25 4.2 2 6.67 2 8.04 0 12.43-6.67 12.43-12.43 0-.19-.01-.39-.02-.58.85-.61 1.58-1.38 2.17-2.26z"/></svg>
+                </a>
+                <a href="#" aria-label="Instagram" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2c3.27 0 3.65.01 4.93.07 1.25.06 2.16.22 2.94.51.78.3 1.42.74 2.06 1.38.64.64 1.08 1.28 1.38 2.06.29.78.45 1.69.51 2.94.06 1.28.07 1.66.07 4.93s-.01 3.65-.07 4.93c-.06 1.25-.22 2.16-.51 2.94-.3.78-.74 1.42-1.38 2.06-.64.64-1.28 1.08-2.06 1.38-.78.29-1.69.45-2.94.51-1.28.06-1.66.07-4.93.07s-3.65-.01-4.93-.07c-1.25-.06-2.16-.22-2.94-.51-.78-.3-1.42-.74-2.06-1.38-.64-.64-1.08-1.28-1.38-2.06-.29-.78-.45-1.69-.51-2.94-.06-1.28-.07-1.66-.07-4.93s.01-3.65.07-4.93c.06-1.25.22-2.16.51-2.94.3-.78.74-1.42 1.38-2.06.64-.64 1.28-1.08 2.06-1.38.78-.29 1.69-.45 2.94-.51 1.28-.06 1.66-.07 4.93-.07zM12 4.5c-4.14 0-7.5 3.36-7.5 7.5s3.36 7.5 7.5 7.5 7.5-3.36 7.5-7.5-3.36-7.5-7.5-7.5zm5.5 1.9c0 .7-.57 1.27-1.27 1.27s-1.27-.57-1.27-1.27.57-1.27 1.27-1.27 1.27.57 1.27 1.27zM12 8.3c-2.04 0-3.7 1.66-3.7 3.7s1.66 3.7 3.7 3.7 3.7-1.66 3.7-3.7-1.66-3.7-3.7-3.7z"/></svg>
+                </a>
+                <a href="#" aria-label="LinkedIn" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M16 8v.001c0 2.2-1.8 4-4 4s-4-1.8-4-4v-.001c0-2.2 1.8-4 4-4s4 1.8 4 4zM8 12.5h8v.5c0 1.9-1.4 3.5-3.5 3.5h-1c-2.1 0-3.5-1.6-3.5-3.5v-.5zM12 2c5.5 0 10 4.5 10 10s-4.5 10-10 10-10-4.5-10-10 4.5-10 10-10z"/></svg>
+                </a>
+            </div>
+
+            <div class="app-download-area">
+                <div class="app-cta">
+                    <div class="app-icon">
+                        </div>
+                    <div>
+                        <p class="download-text">Download our app now!</p>
+                        <p class="scan-text">Scan the QR Code to download</p>
+                    </div>
+                </div>
+                <div class="qr-code-placeholder">
+                    </div>
+            </div>
+        </div>
+
+        <div class="footer-col links-col">
+            <h4 class="col-title">Company</h4>
+            <ul class="link-list">
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+
+            <h4 class="col-title">Quick Links</h4>
+            <ul class="link-list">
+                <li><a href="enterprise">API Integrations</a></li>
+                <li><a href="intercity">InterCity Courier</a></li>
+                <li><a href="packers">Packers & Movers</a></li>
+                <li><a href="bike">Two Wheelers</a></li>
+                <li><a href="truck">Trucks</a></li>
+                <li><a href="#">Insurance FAQs</a></li>
+                <li><a href="enterprise">Porter Enterprise</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col support-col">
+            <h4 class="col-title">Support</h4>
+            <ul class="link-list">
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Terms of Service - SSI</a></li>
+                <li><a href="#">Driver Partner Terms & Conditions</a></li>
+                <li><a href="#">Zero Tolerance Policy</a></li>
+            </ul>
+
+            <h4 class="col-title">Countries</h4>
+            <ul class="link-list">
+                <li>United Arab Emirates</li>
+                <li>Turkey</li>
+                <li>Bangladesh</li>
+            </ul>
+        </div>
+
+        <div class="footer-col cities-col">
+            <h4 class="col-title">Domestic Cities</h4>
+            <ul class="city-list">
+                <li>Delhi NCR</li>
+                <li>Hyderabad</li>
+                <li>Bangalore</li>
+                <li>Mumbai</li>
+                <li>Vadodara</li>
+                <li>Chandigarh</li>
+                <li>Jaipur</li>
+                <li>Chennai</li>
+                <li>Kolkata</li>
+                <li>Indore</li>
+                <li>Ahmedabad</li>
+                <li>Surat</li>
+                <li>Nagpur</li>
+                <li>Lucknow</li>
+                <li>Pune</li>
+                <li>Coimbatore</li>
+                <li>Kochi</li>
+                <li>Ludhiana</li>
+                <li>Nashik</li>
+                <li>Kanpur</li>
+                <li>Visakhapatnam</li>
+                <li>Trivandrum</li>
+            </ul>
+        </div>
+    </div>
+</footer>
+

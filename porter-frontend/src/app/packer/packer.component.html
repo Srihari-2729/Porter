@@ -1,0 +1,434 @@
+<div class="booking-component-layout">
+
+  
+    <nav class="navbar" >
+  <a routerLink="/" class="logo">PORTER</a>
+  <div class="hamburger" (click)="menuOpen = !menuOpen">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="nav-links" [class.active]="menuOpen">
+    <a routerLink="/enterprise">For Enterprise</a>
+    <a routerLink="/driver">Driver Partner</a>
+    <a routerLink="/support">Support</a>
+
+    <ng-container *ngIf="loggedIn">
+      <a class="profile-title" (click)="showProfile = !showProfile">Profile</a>
+    </ng-container>
+  </div>
+
+</nav>
+
+<div class="profile-overlay" *ngIf="showProfile">
+  <div class="profile-card">
+    <!-- Profile Icon -->
+    <div class="profile-img-container">
+      <img src="profile-img.png" alt="Profile Icon" class="profile-img">
+    </div>
+
+    <!-- Profile Header -->
+    <h3 class="profile-title">Profile</h3>
+
+    <!-- User Info -->
+    <p><strong>Name:</strong> {{ user?.name }}</p>
+    <p><strong>Email:</strong> {{ user?.email }}</p>
+
+    <!-- Buttons -->
+    <div class="profile-buttons">
+      <button class="logout-btn" (click)="logout()">Logout</button>
+      <button class="close-btn" (click)="showProfile=false">Close</button>
+    </div>
+  </div>
+</div>
+
+  <div class="main-banner-area">
+    <div class="banner-overlay">
+      <h1 class="banner-title">Reliable Packers & Movers Booking</h1>
+      <p class="banner-subtitle">
+        Move your goods safely and on time. Porter provides competitive rates and flexible packers options.
+      </p>
+    </div>
+
+    <div class="booking-form-card">
+  <form #packersForm="ngForm" (ngSubmit)="submitBooking(packersForm, $event)" class="input-fields-row">
+
+    <!-- Pickup Address -->
+    <div class="input-group">
+      <label for="pickup" class="input-label">Pickup Address</label>
+      <select id="pickup" [(ngModel)]="pickup" name="pickup" required #pickupField="ngModel">
+        <option value="" disabled>Select Pickup</option>
+        <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
+      </select>
+      <small class="error-text" *ngIf="pickupField.invalid && packersForm.submitted">
+        Pickup is required.
+      </small>
+    </div>
+
+    <!-- Drop Address -->
+    <div class="input-group">
+      <label for="drop" class="input-label">Drop Address</label>
+      <select id="drop" [(ngModel)]="drop" name="drop" required #dropField="ngModel">
+        <option value="" disabled>Select Drop</option>
+        <option *ngFor="let loc of locations" [value]="loc">{{ loc }}</option>
+      </select>
+      <small class="error-text" *ngIf="dropField.invalid && packersForm.submitted">
+        Drop is required.
+      </small>
+    </div>
+
+    <!-- Name -->
+    <div class="input-group">
+      <label for="name" class="input-label">Name</label>
+      <input 
+        type="text" 
+        id="name" 
+        [(ngModel)]="name" 
+        name="name" 
+        placeholder="Enter Name" 
+        required 
+        pattern="^[A-Za-z ]+$" 
+        #nameField="ngModel"
+      >
+      <small class="error-text" *ngIf="nameField.invalid && packersForm.submitted">
+        Name should contain only alphabets.
+      </small>
+    </div>
+
+    <!-- Phone -->
+    <div class="input-group">
+      <label for="phone" class="input-label">Phone Number</label>
+      <input 
+        type="tel" 
+        id="phone" 
+        [(ngModel)]="phone" 
+        name="phone" 
+        placeholder="Enter Mobile" 
+        required 
+        pattern="^[0-9]{10}$" 
+        #phoneField="ngModel"
+      >
+      <small class="error-text" *ngIf="phoneField.invalid && packersForm.submitted">
+        Enter a valid 10-digit phone number.
+      </small>
+    </div>
+
+    <!-- Shifting Date -->
+    <div class="input-group">
+      <label for="shifting_date" class="input-label">Shifting Date</label>
+      <input 
+        type="date" 
+        id="shifting_date" 
+        [(ngModel)]="shifting_date" 
+        name="shifting_date" 
+        required 
+        #dateField="ngModel"
+      >
+      <small class="error-text" *ngIf="dateField.invalid && packersForm.submitted">
+        Shifting date is required.
+      </small>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="estimate-button">
+      Get Fare Estimate
+      <i class="fas fa-arrow-right"></i>
+    </button>
+  </form>
+</div>
+
+  </div>
+</div>
+
+<div class="page-content-wrapper">
+
+    <div class="packers-movers-section">
+        <h2 class="section-title">House Shifting with Best Packers and Movers</h2>
+        
+        <div class="benefits-container">
+            
+            <div class="benefit-card">
+                <div class="icon-placeholder">
+                    <img src="https://dom-website-prod-cdn-cms.porter.in/Reliable_shifting_b515f6835e/Reliable_shifting_b515f6835e.svg" alt="Damage-Free Icon">
+                </div>
+                <h3 class="card-title">100% Damage-Free Shifting</h3>
+                <p class="card-description">
+                    Packers and movers services with safety at every step.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon-placeholder">
+                    <img src="https://dom-website-prod-cdn-cms.porter.in/Economical_prices_a506a5451b/Economical_prices_a506a5451b.svg" alt="Affordable Icon">
+                </div>
+                <h3 class="card-title">Affordable &amp; Assured</h3>
+                <p class="card-description">
+                    Reliable packers and movers services at economical prices.
+                </p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="icon-placeholder">
+                    <img src="https://dom-website-prod-cdn-cms.porter.in/Damage_proof_packaging_d6014c903c/Damage_proof_packaging_d6014c903c.svg" alt="Expert Handling Icon">
+                </div>
+                <h3 class="card-title">Expert Handling</h3>
+                <p class="card-description">
+                    Professionally trained experts for damage-free shifting
+                </p>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="cta-section-wrapper">
+        <div class="cta-section">
+            <h2 class="cta-title">Think Logistics, Think Porter!</h2>
+            <p class="cta-subtitle">Get the Porter mobile app to start booking your orders!</p>
+            
+            <div class="qr-code-container">
+                <img src="img3.png" alt="QR Code to download app">
+            </div>
+            <p class="cta-scan-text">Scan to download our app!</p>
+        </div>
+    </div>
+</div>
+
+<div class="value-added-section">
+    <h2 class="section-title">Need an Extra Hand?</h2>
+    <p class="section-subtitle">Experience 100% damage-free shifting with Porter Packers &amp; Movers. Enhance your move with our Value Added Services.</p>
+    
+    <div class="services-grid">
+        
+        <div class="service-item">
+            <div class="icon-placeholder">
+                <img src="https://dom-website-prod-cdn-cms.porter.in/Rope_Pulling_ce77c2e6ec/Rope_Pulling_ce77c2e6ec.svg" alt="Rope Pulling Icon">
+            </div>
+            <h3 class="item-title">Rope Pulling Services</h3>
+            <p class="item-description">
+                Assistance from experts in handling heavy goods that need extra care
+            </p>
+        </div>
+
+        <div class="service-item">
+            <div class="icon-placeholder">
+                <img src="https://dom-website-prod-cdn-cms.porter.in/Appliance_Installation_a3d95138f0/Appliance_Installation_a3d95138f0.svg" alt="Installation Icon">
+            </div>
+            <h3 class="item-title">Installation of Appliances</h3>
+            <p class="item-description">
+                Un-installation and installation of electrical appliances by professionals
+            </p>
+        </div>
+
+        <div class="service-item">
+            <div class="icon-placeholder">
+                <img src="https://dom-website-prod-cdn-cms.porter.in/Electrician_Support_70991cde3a/Electrician_Support_70991cde3a.svg" alt="Electrician Icon">
+            </div>
+            <h3 class="item-title">Professional Electrician</h3>
+            <p class="item-description">
+                Expertise at your rescue
+            </p>
+        </div>
+
+        <div class="service-item">
+            <div class="icon-placeholder">
+                <img src="https://dom-website-prod-cdn-cms.porter.in/Carpenter_9209abcde0/Carpenter_9209abcde0.svg" alt="Carpenter Icon">
+            </div>
+            <h3 class="item-title">Professional Carpenter</h3>
+            <p class="item-description">
+                Professionally skilled carpenters in furniture handling
+            </p>
+        </div>
+        
+    </div>
+</div>
+
+<div class="customer-reviews-section">
+    <h2 class="section-title">Some words from our happy customers!</h2>
+    
+    <div class="reviews-container">
+        
+        <div class="review-card">
+            <div class="profile-header">
+                <div class="avatar-circle">V</div>
+                <div class="profile-info">
+                    <p class="name">Vikas</p>
+                    <p class="details">Packers and Movers, 5.0<span class="star">★</span></p>
+                    <p class="location">Bangalore</p>
+                </div>
+            </div>
+            <blockquote class="quote">
+                "Porter's team was punctual, caring, and highly professional. Their self-sufficiency and humility impressed me, along with great customer support. Thank you!"
+            </blockquote>
+        </div>
+
+        <div class="review-card">
+            <div class="profile-header">
+                <div class="avatar-circle">S</div>
+                <div class="profile-info">
+                    <p class="name">Syamantak Mitra</p>
+                    <p class="details">Packers and Movers, 4.0<span class="star">★</span></p>
+                    <p class="location">Hyderabad</p>
+                </div>
+            </div>
+            <blockquote class="quote">
+                "Smooth experience with Porter's packers and movers! The team was fantastic, handling every detail. Highly recommend their services!"
+            </blockquote>
+        </div>
+
+        <div class="review-card">
+            <div class="profile-header">
+                <div class="avatar-circle">P</div>
+                <div class="profile-info">
+                    <p class="name">Praveen Ketoli</p>
+                    <p class="details">Packers and Movers, 5.0<span class="star">★</span></p>
+                    <p class="location">Pune</p>
+                </div>
+            </div>
+            <blockquote class="quote">
+                "Grateful for the punctuality and enthusiasm of the team. They handled items gently, took great care, and placed everything perfectly."
+            </blockquote>
+        </div>
+
+        <div class="review-card">
+            <div class="profile-header">
+                <div class="avatar-circle">V</div>
+                <div class="profile-info">
+                    <p class="name">Virat Maun</p>
+                    <p class="details">Packers and Movers, 5.0<span class="star">★</span></p>
+                    <p class="location">Delhi</p>
+                </div>
+            </div>
+            <blockquote class="quote">
+                "Top-notch service! Packing, dismantling, handling, transportation, and re-assembling were excellent. Shifting homes felt incredibly easy. Kudos to the team!"
+            </blockquote>
+        </div>
+        
+    </div>
+</div>
+
+<section class="faq-section">
+  <div class="faq-header">
+    <h2>Frequently Asked Questions</h2>
+    <p>In case you have more questions, feel free to reach out to us.</p>
+  </div>
+
+  <div class="faq-container">
+    <div class="faq-item" *ngFor="let faq of faqs">
+      <button class="faq-question" (click)="toggleFaq(faq)">
+        <span>{{ faq.question }}</span>
+        <span class="faq-icon" [class.active]="faq.open">↓</span>
+      </button>
+      <div class="faq-answer" [style.maxHeight]="faq.open ? '1500px' : '0'">
+        <div *ngFor="let paragraph of faq.answer">
+          <p>{{ paragraph }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-col branding-col">
+            <h3 class="footer-logo">PORTER<sup>®</sup></h3>
+            <hr class="footer-divider">
+
+            <p class="follow-text">Follow us on</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M14 11.5h2.5l-.475 2.5H14v7h-3v-7h-2v-2.5h2v-1.5c0-2.31 1.185-3.5 4-3.5h2v3h-2c-.93 0-1.5.57-1.5 1.5v1.5z"/></svg>
+                </a>
+                <a href="#" aria-label="Twitter" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M22.46 6c-.77.35-1.59.58-2.45.69.88-.53 1.54-1.37 1.85-2.36-.83.49-1.74.84-2.7.92-.78-.83-1.89-1.35-3.13-1.35-2.36 0-4.3 1.94-4.3 4.3 0 .34.04.67.11.99-3.57-.18-6.72-1.89-8.83-4.48-.37.64-.58 1.38-.58 2.16 0 1.49.76 2.81 1.91 3.58-.71-.02-1.37-.2-1.95-.5v.05c0 2.1 1.5 3.86 3.5 4.25-.37.1-.76.15-1.16.15-.28 0-.56-.03-.83-.07.56 1.74 2.17 3.01 4.1 3.05-1.48 1.16-3.34 1.86-5.38 1.86-.35 0-.7-.02-1.04-.06 1.93 1.25 4.2 2 6.67 2 8.04 0 12.43-6.67 12.43-12.43 0-.19-.01-.39-.02-.58.85-.61 1.58-1.38 2.17-2.26z"/></svg>
+                </a>
+                <a href="#" aria-label="Instagram" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2c3.27 0 3.65.01 4.93.07 1.25.06 2.16.22 2.94.51.78.3 1.42.74 2.06 1.38.64.64 1.08 1.28 1.38 2.06.29.78.45 1.69.51 2.94.06 1.28.07 1.66.07 4.93s-.01 3.65-.07 4.93c-.06 1.25-.22 2.16-.51 2.94-.3.78-.74 1.42-1.38 2.06-.64.64-1.28 1.08-2.06 1.38-.78.29-1.69.45-2.94.51-1.28.06-1.66.07-4.93.07s-3.65-.01-4.93-.07c-1.25-.06-2.16-.22-2.94-.51-.78-.3-1.42-.74-2.06-1.38-.64-.64-1.08-1.28-1.38-2.06-.29-.78-.45-1.69-.51-2.94-.06-1.28-.07-1.66-.07-4.93s.01-3.65.07-4.93c.06-1.25.22-2.16.51-2.94.3-.78.74-1.42 1.38-2.06.64-.64 1.28-1.08 2.06-1.38.78-.29 1.69-.45 2.94-.51 1.28-.06 1.66-.07 4.93-.07zM12 4.5c-4.14 0-7.5 3.36-7.5 7.5s3.36 7.5 7.5 7.5 7.5-3.36 7.5-7.5-3.36-7.5-7.5-7.5zm5.5 1.9c0 .7-.57 1.27-1.27 1.27s-1.27-.57-1.27-1.27.57-1.27 1.27-1.27 1.27.57 1.27 1.27zM12 8.3c-2.04 0-3.7 1.66-3.7 3.7s1.66 3.7 3.7 3.7 3.7-1.66 3.7-3.7-1.66-3.7-3.7-3.7z"/></svg>
+                </a>
+                <a href="#" aria-label="LinkedIn" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M16 8v.001c0 2.2-1.8 4-4 4s-4-1.8-4-4v-.001c0-2.2 1.8-4 4-4s4 1.8 4 4zM8 12.5h8v.5c0 1.9-1.4 3.5-3.5 3.5h-1c-2.1 0-3.5-1.6-3.5-3.5v-.5zM12 2c5.5 0 10 4.5 10 10s-4.5 10-10 10-10-4.5-10-10 4.5-10 10-10z"/></svg>
+                </a>
+            </div>
+
+            <div class="app-download-area">
+                <div class="app-cta">
+                    <div class="app-icon">
+                        </div>
+                    <div>
+                        <p class="download-text">Download our app now!</p>
+                        <p class="scan-text">Scan the QR Code to download</p>
+                    </div>
+                </div>
+                <div class="qr-code-placeholder">
+                    </div>
+            </div>
+        </div>
+
+        <div class="footer-col links-col">
+            <h4 class="col-title">Company</h4>
+            <ul class="link-list">
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+
+            <h4 class="col-title">Quick Links</h4>
+            <ul class="link-list">
+                <li><a href="enterprise">API Integrations</a></li>
+                <li><a href="intercity">InterCity Courier</a></li>
+                <li><a href="packers">Packers & Movers</a></li>
+                <li><a href="bike">Two Wheelers</a></li>
+                <li><a href="truck">Trucks</a></li>
+                <li><a href="#">Insurance FAQs</a></li>
+                <li><a href="enterprise">Porter Enterprise</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col support-col">
+            <h4 class="col-title">Support</h4>
+            <ul class="link-list">
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Terms of Service - SSI</a></li>
+                <li><a href="#">Driver Partner Terms & Conditions</a></li>
+                <li><a href="#">Zero Tolerance Policy</a></li>
+            </ul>
+
+            <h4 class="col-title">Countries</h4>
+            <ul class="link-list">
+                <li>United Arab Emirates</li>
+                <li>Turkey</li>
+                <li>Bangladesh</li>
+            </ul>
+        </div>
+
+        <div class="footer-col cities-col">
+            <h4 class="col-title">Domestic Cities</h4>
+            <ul class="city-list">
+                <li>Delhi NCR</li>
+                <li>Hyderabad</li>
+                <li>Bangalore</li>
+                <li>Mumbai</li>
+                <li>Vadodara</li>
+                <li>Chandigarh</li>
+                <li>Jaipur</li>
+                <li>Chennai</li>
+                <li>Kolkata</li>
+                <li>Indore</li>
+                <li>Ahmedabad</li>
+                <li>Surat</li>
+                <li>Nagpur</li>
+                <li>Lucknow</li>
+                <li>Pune</li>
+                <li>Coimbatore</li>
+                <li>Kochi</li>
+                <li>Ludhiana</li>
+                <li>Nashik</li>
+                <li>Kanpur</li>
+                <li>Visakhapatnam</li>
+                <li>Trivandrum</li>
+            </ul>
+        </div>
+    </div>
+</footer>
+

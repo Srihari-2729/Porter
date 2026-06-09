@@ -1,0 +1,192 @@
+<div class="admin-layout">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-left">🚚 <strong>PORTER Admin Dashboard</strong></div>
+    <div class="navbar-right">
+      <span class="welcome-text">Welcome, Admin</span>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="content" *ngIf="!loading && !error">
+    <h1 class="dashboard-title">📊 Manage All Data</h1>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button *ngFor="let tab of tabs" [class.active]="activeTab === tab" (click)="activeTab = tab">
+        {{ tab }}
+      </button>
+    </div>
+
+    <!-- ------------------- BIKE BOOKINGS ------------------- -->
+    <div class="section" *ngIf="activeTab === 'Bike Bookings'">
+      <h2>🚴 Bike Bookings</h2>
+
+      <form (ngSubmit)="addBooking('bike')" class="add-form">
+        <input type="text" [(ngModel)]="newBooking.name" name="bikeName" placeholder="Customer Name" required>
+        <input type="text" [(ngModel)]="newBooking.pickup" name="bikePickup" placeholder="Pickup Location" required>
+        <input type="text" [(ngModel)]="newBooking.drop" name="bikeDrop" placeholder="Drop Location" required>
+        <input type="text" [(ngModel)]="newBooking.phone" name="bikePhone" placeholder="Phone Number" required>
+        <input type="number" [(ngModel)]="newBooking.price" name="bikePrice" placeholder="Price (₹)" required>
+        <button type="submit" class="add-btn">➕ Add Booking</button>
+      </form>
+
+      <div class="table-container">
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Pickup</th>
+            <th>Drop</th>
+            <th>Price</th>
+            <th>Phone</th>
+            <th>Actions</th>
+          </tr>
+          <tr *ngFor="let booking of bikeBookings">
+            <td><input [(ngModel)]="booking.name" /></td>
+            <td><input [(ngModel)]="booking.pickup" /></td>
+            <td><input [(ngModel)]="booking.drop" /></td>
+            <td><input [(ngModel)]="booking.price" type="number" /></td>
+            <td><input [(ngModel)]="booking.phone" /></td>
+            <td class="action-buttons">
+              <button class="delete-btn" (click)="deleteBooking('bike', booking.id)">🗑️ Delete</button>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ------------------- TRUCK BOOKINGS ------------------- -->
+    <div class="section" *ngIf="activeTab === 'Truck Bookings'">
+      <h2>🚚 Truck Bookings</h2>
+      <div class="table-container">
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Pickup</th>
+            <th>Drop</th>
+            <th>Price</th>
+            <th>Phone</th>
+            <th>Actions</th>
+          </tr>
+          <tr *ngFor="let booking of truckBookings">
+            <td><input [(ngModel)]="booking.name" /></td>
+            <td><input [(ngModel)]="booking.pickup" /></td>
+            <td><input [(ngModel)]="booking.drop" /></td>
+            <td><input [(ngModel)]="booking.price" type="number" /></td>
+            <td><input [(ngModel)]="booking.phone" /></td>
+            <td class="action-buttons">
+              <button class="delete-btn" (click)="deleteBooking('truck', booking.id)">🗑️ Delete</button>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ------------------- PACKERS BOOKINGS ------------------- -->
+    <div class="section" *ngIf="activeTab === 'Packers & Movers'">
+      <h2>📦 Packers & Movers</h2>
+      <div class="table-container">
+        <table>
+          <tr>
+            <th>Pickup</th>
+            <th>Drop</th>
+            <th>Phone</th>
+            <th>Shifting Date</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+          <tr *ngFor="let booking of packersBookings">
+            <td><input [(ngModel)]="booking.pickup" /></td>
+            <td><input [(ngModel)]="booking.drop" /></td>
+            <td><input [(ngModel)]="booking.phone" /></td>
+            <td><input [(ngModel)]="booking.shifting_date" /></td>
+            <td><input [(ngModel)]="booking.price" type="number" /></td>
+            <td class="action-buttons">
+              <button class="delete-btn" (click)="deleteBooking('packers', booking.id)">🗑️ Delete</button>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ------------------- INTERCITY BOOKINGS ------------------- -->
+    <div class="section" *ngIf="activeTab === 'Intercity Bookings'">
+      <h2>🏙️ Intercity Bookings</h2>
+      <div class="table-container">
+        <table>
+          <tr>
+            <th>Pickup Pincode</th>
+            <th>Drop Pincode</th>
+            <th>Phone</th>
+            <th>Description</th>
+            <th>Actions</th>
+          </tr>
+          <tr *ngFor="let booking of intercityBookings">
+            <td><input [(ngModel)]="booking.pickup_pincode" /></td>
+            <td><input [(ngModel)]="booking.drop_pincode" /></td>
+            <td><input [(ngModel)]="booking.phone_number" /></td>
+            <td><input [(ngModel)]="booking.description" /></td>
+            <td class="action-buttons">
+              <button class="delete-btn" (click)="deleteBooking('intercity', booking.id)">🗑️ Delete</button>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ------------------- ENTERPRISES ------------------- -->
+    <div class="section" *ngIf="activeTab === 'Enterprises'">
+      <h2>🏢 Enterprises</h2>
+
+      <div class="table-container">
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Actions</th>
+          </tr>
+          <tr *ngFor="let enterprise of enterprises">
+            <td><input [(ngModel)]="enterprise.name" /></td>
+            <td><input [(ngModel)]="enterprise.email" /></td>
+            <td><input [(ngModel)]="enterprise.phone" /></td>
+            <td class="action-buttons">
+              <button class="delete-btn" (click)="deleteEnterprise(enterprise.id)">🗑️ Delete</button>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ------------------- DRIVER PARTNERS ------------------- -->
+    <div class="section" *ngIf="activeTab === 'Driver Partners'">
+      <h2>🚛 Driver Partners</h2>
+
+      <div class="table-container">
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>City</th>
+            <th>Vehicle</th>
+            <th>Actions</th>
+          </tr>
+          <tr *ngFor="let driver of drivers">
+            <td><input [(ngModel)]="driver.name" /></td>
+            <td><input [(ngModel)]="driver.phone_number" /></td>
+            <td><input [(ngModel)]="driver.city" /></td>
+            <td><input [(ngModel)]="driver.vehicle" /></td>
+            <td class="action-buttons">
+              <button class="delete-btn" (click)="deleteDriver(driver.id)">🗑️ Delete</button>
+            </td>
+          </tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading & Error -->
+  <div *ngIf="loading" class="loading">⏳ Loading data...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+</div>

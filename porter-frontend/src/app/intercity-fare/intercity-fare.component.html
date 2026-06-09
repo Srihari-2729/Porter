@@ -1,0 +1,28 @@
+<div class="fare-details-layout">
+  <nav class="navbar">
+  <a routerLink="/" class="logo">PORTER</a>
+  <div class="nav-links">
+    <a routerLink="/enterprise">For Enterprise</a>
+    <a routerLink="/driver">Driver Partner</a>
+    <a routerLink="/support">Support</a>
+    </div>
+  </nav>
+
+  <div class="fare-card">
+    <h2>Intercity Booking Details</h2>
+    <p><strong>Pickup Pincode:</strong> {{ pickup_pincode }}</p>
+    <p><strong>Drop Pincode:</strong> {{ drop_pincode }}</p>
+    <p><strong>Phone Number:</strong> {{ phone_number }}</p>
+    <p><strong>Description:</strong> {{ description }}</p>
+
+    <button (click)="bookNow()" class="book-button">Book Now</button>
+    <div *ngIf="successMsg" class="success-message">
+      {{ successMsg }}
+    </div>
+
+    <div *ngIf="errorMsg" class="error-message">
+      {{ errorMsg }}
+    </div>
+  </div>
+</div>
+

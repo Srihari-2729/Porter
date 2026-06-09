@@ -1,0 +1,442 @@
+<nav class="navbar" >
+  <a routerLink="/" class="logo">PORTER</a>
+  <div class="hamburger" (click)="menuOpen = !menuOpen">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="nav-links" [class.active]="menuOpen">
+    <a routerLink="/enterprise">For Enterprise</a>
+    <a routerLink="/driver">Driver Partner</a>
+    <a routerLink="/support">Support</a>
+
+    <ng-container *ngIf="loggedIn">
+      <a class="profile-title" (click)="showProfile = !showProfile">Profile</a>
+    </ng-container>
+  </div>
+
+</nav>
+
+<div class="profile-overlay" *ngIf="showProfile">
+  <div class="profile-card">
+    <!-- Profile Icon -->
+    <div class="profile-img-container">
+      <img src="profile-img.png" alt="Profile Icon" class="profile-img">
+    </div>
+
+    <!-- Profile Header -->
+    <h3 class="profile-title">Profile</h3>
+
+    <!-- User Info -->
+    <p><strong>Name:</strong> {{ user?.name }}</p>
+    <p><strong>Email:</strong> {{ user?.email }}</p>
+
+    <!-- Buttons -->
+    <div class="profile-buttons">
+      <button class="logout-btn" (click)="logout()">Logout</button>
+      <button class="close-btn" (click)="showProfile=false">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="porter-banner-container">
+
+  <div class="content-section">
+    <span class="enterprise-badge">PORTER ENTERPRISE</span>
+    <h1>Reliable Goods Transportation Services with Seamless Control</h1>
+    <p class="highlights">
+      <span class="highlight-item">Hassle-Free Enterprise Logistics</span> |
+      <span class="highlight-item">Centralised Management</span> |
+      <span class="highlight-item">Transparent Operations & Full Control</span>
+    </p>
+  </div>
+
+  <div class="form-card-wrapper">
+    <div class="form-card">
+      <h2 class="form-title">Fill Out For More Details</h2>
+
+      <form (ngSubmit)="submitEnterprise($event)">
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <input type="text" [(ngModel)]="name" name="name" placeholder="Enter Your Name*" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fas fa-building"></i>
+          <input type="text" [(ngModel)]="company_name" name="company_name" placeholder="Enter Your Company Name*" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fas fa-phone"></i>
+          <input type="tel" [(ngModel)]="phone_number" name="phone_number" placeholder="Enter Your Phone Number*" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" [(ngModel)]="email" name="email" placeholder="Enter Your Email ID" required>
+        </div>
+
+        <button type="submit" class="submit-button">Get In Touch</button>
+
+        <!-- Feedback messages -->
+        <p class="success-message" *ngIf="successMsg">{{ successMsg }}</p>
+        <p class="error-message" *ngIf="errorMsg">{{ errorMsg }}</p>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<section class="clients-section">
+  <h2>Our Clients</h2>
+  
+  <div class="logo-carousel-container">
+    <div class="logo-carousel-track">
+      <div class="logo-slide"><img src="https://nest-platform-assets.porter.in/furlanco_080e35eb00.png" alt="Furlenco"></div>
+      <div class="logo-slide"><img src="https://nest-platform-assets.porter.in/Nandana_place_1_e2a5df0549.png" alt="Nandhana Palace"></div>
+      <div class="logo-slide"><img src="https://nest-platform-assets.porter.in/new_me_f339668575.png" alt="New Me"></div>
+      <div class="logo-slide"><img src="https://nest-platform-assets.porter.in/olio_8b7bddc781.png" alt="Olio"></div>
+      <div class="logo-slide"><img src="https://nest-platform-assets.porter.in/Tata_cha_cf7145ace1.png" alt="Tata Chuck"></div>
+      <div class="logo-slide"><img src="https://nest-platform-assets.porter.in/2_5bb4d2ecff/2_5bb4d2ecff.png" alt="DP World"></div>
+      <div class="logo-slide"><img src="https://nest-platform-assets.porter.in/Bankigo_1_904c227243.png" alt="Bakingo"></div>
+      <div class="logo-slide"><img src="https://nest-platform-assets.porter.in/1_f53af20efc/1_f53af20efc.png" alt="Furlenco"></div>
+      
+      <div class="logo-slide"><img src="https://nest-platform-assets.porter.in/furlanco_080e35eb00.png" alt="Furlenco"></div>
+      <div class="logo-slide"><img src="https://nest-platform-assets.porter.in/Nandana_place_1_e2a5df0549.png" alt="Nandhana Palace"></div>
+      <div class="logo-slide"><img src="https://nest-platform-assets.porter.in/new_me_f339668575.png" alt="New Me"></div>
+      <div class="logo-slide"><img src="https://nest-platform-assets.porter.in/olio_8b7bddc781.png" alt="Olio"></div>
+      <div class="logo-slide"><img src="https://nest-platform-assets.porter.in/Tata_cha_cf7145ace1.png" alt="Tata Chuck"></div>
+      <div class="logo-slide"><img src="https://nest-platform-assets.porter.in/2_5bb4d2ecff/2_5bb4d2ecff.png" alt="DP World"></div>
+      <div class="logo-slide"><img src="https://nest-platform-assets.porter.in/Bankigo_1_904c227243.png" alt="Bakingo"></div>
+      <div class="logo-slide"><img src="https://nest-platform-assets.porter.in/1_f53af20efc/1_f53af20efc.png" alt="Furlenco"></div>
+    </div>
+  </div>
+</section>
+
+
+<div class="main-dashboard-wrapper">
+    <h1 class="main-title">Key Features We Offer</h1>
+
+    <div class="dashboard-section">
+        <div class="card trip-details-card">
+            <h2>Unified Trip Details</h2>
+            <p class="card-subtitle">Check all your goods transportation trip information in the city.</p>
+
+            <div class="trip-details-content">
+                <div class="header-row">
+                    <h3>Trip Details</h3>
+                    <a href="#" class="export-link">Export Trip Details</a>
+                </div>
+
+                <div class="trip-table">
+                    <div class="table-header">
+                        <span class="col-date">DATE</span>
+                        <span class="col-name">NAME</span>
+                        <span class="col-vehicle">VEHICLE</span>
+                        <span class="col-status">STATUS</span>
+                        <span class="col-amount">AMOUNT</span>
+                    </div>
+
+                    <div class="trip-row completed">
+                        <span class="col-date table-icon-col">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron-down"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                            11/8/24
+                        </span>
+                        <span class="col-name">Aayush</span>
+                        <span class="col-vehicle">Tata Ace</span>
+                        <span class="col-status status-completed">COMPLETED</span>
+                        <span class="col-amount">₹400</span>
+                    </div>
+
+                    <div class="trip-row in-progress expanded">
+                         <span class="col-date table-icon-col">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron-up"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                            14/8/24
+                        </span>
+                        <span class="col-name">Vivek</span>
+                        <span class="col-vehicle">2 Wheeler</span>
+                        <span class="col-status status-in-progress">IN PROGRESS</span>
+                        <span class="col-amount">₹223</span>
+
+                        <div class="expanded-details">
+                            <div class="pickup-dropoff">
+                                <div class="location pickup">
+                                    <span class="time">Pickup - 10:05 AM</span>
+                                    <p>Vishveshwaraiah Nagar, Horamavu, Bengaluru, Karnataka 560113, India</p>
+                                </div>
+                                <div class="location dropoff">
+                                    <span class="time">Drop Off - 11:35 AM</span>
+                                    <p>5th Main Rd, Jayanagar, Bengaluru, Karnataka</p>
+                                </div>
+                            </div>
+
+                            <div class="receiver-distance">
+                                <p class="detail-label">RECEIVER DETAILS</p>
+                                <p class="detail-value">Sharad Krishnan</p>
+                                <p class="detail-label">DISTANCE</p>
+                                <p class="detail-value">13 KMS</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card payments-card">
+            <h2>Payments through Prepaid Wallet</h2>
+            <p class="card-subtitle">No cash reimbursement hassles, as all trips are prepaid.</p>
+
+            <div class="review-booking-box">
+                <div class="back-link">
+                    <span class="arrow">←</span> Review Booking
+                </div>
+
+                <div class="booking-item">
+                    <div class="vehicle-image-placeholder"></div>
+                    <div class="vehicle-details">
+                        <p class="vehicle-name">Tata Ace</p>
+                        <a href="#" class="view-link">View Booking Details</a>
+                    </div>
+                </div>
+
+                <div class="payment-summary">
+                    <div class="payment-info">
+                        <div class="payment-icon-placeholder"></div>
+                        <div class="payment-text">
+                            <p class="method">Payment Method: Prepaid Wallet</p>
+                            <p class="corporation">ACME Corporation</p>
+                        </div>
+                    </div>
+                    <div class="payment-amount">
+                        <span class="amount">₹239</span>
+                        <a href="#" class="view-link">View Breakup</a>
+                    </div>
+                </div>
+
+                <button class="book-now-button">Book Now</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="dashboard-section-controls">
+
+        <div class="card wallet-control-card">
+            <h2>Complete Clarity and Control</h2>
+            <p class="card-subtitle">Monitor wallet usage with full visibility.</p>
+            
+            <div class="wallet-content">
+                <div class="wallet-icon-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#6a86e9" class="wallet-icon">
+                        <path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12zm-8-3h8v2h-8v-2zm-6-5h4v2H6v-2zm-2-1h16c.55 0 1 .45 1 1s-.45 1-1 1H4c-.55 0-1-.45-1-1s.45-1 1-1z"/>
+                    </svg>
+                </div>
+                
+                <div class="balance-details">
+                    <p class="current-label">CURRENT WALLET BALANCE</p>
+                    <p class="amount">₹14,200</p>
+                </div>
+                
+                <p class="status-sufficient">SUFFICIENT BALANCE</p>
+                <p class="recharge-tip">But a little extra recharge never hurts!</p>
+                
+                <button class="recharge-button">Recharge Wallet</button>
+            </div>
+        </div>
+
+        <div class="card multi-user-card">
+            <h2>Multi-User Access</h2>
+            <p class="card-subtitle">Seamlessly add, remove, activate, or deactivate users to maintain unified logistics operations.</p>
+            
+            <div class="employee-details-box">
+                <div class="employee-header">
+                    <span class="active-tab">Employee Details</span>
+                    <a href="#" class="add-employee-link">Add Employee</a>
+                </div>
+
+                <div class="employee-table">
+                    <div class="table-header">
+                        <span class="col-name">NAME</span>
+                        <span class="col-phone">PHONE NUMBER</span>
+                        <span class="col-email">EMAIL ADDRESS</span>
+                        <span class="col-status">STATUS</span>
+                    </div>
+
+                    <div class="employee-row">
+                        <span class="col-name">Aayush</span>
+                        <span class="col-phone">(+91) 99304395</span>
+                        <span class="col-email">aayush.gupta&#64;slv.com</span>
+                        <span class="col-status">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </span>
+                    </div>
+
+                    <div class="employee-row">
+                        <span class="col-name">Vivek</span>
+                        <span class="col-phone">(+91) 88345611</span>
+                        <span class="col-email">vivek.singh&#64;slv.com</span>
+                        <span class="col-status">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </span>
+                    </div>
+
+                    <div class="employee-row">
+                        <span class="col-name">Preeti</span>
+                        <span class="col-phone">(+91) 62632541</span>
+                        <span class="col-email">preeti.sharma&#64;slv.com</span>
+                        <span class="col-status">
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="testimonials-section">
+    <h2 class="section-title">SOME WORDS FROM OUR HAPPY CUSTOMERS</h2>
+    
+    <div class="testimonials-container">
+        
+        <div class="testimonial-card">
+            <p class="role">Logistics Manager</p>
+            <p class="company">at a Leading FMCG MNC</p>
+            <blockquote class="quote">
+                "Porter has emerged as a highly reliable goods transporting agency, offering us an excellent option to scale with improved SLAs."
+            </blockquote>
+        </div>
+
+        <div class="testimonial-card">
+            <p class="role">CEO</p>
+            <p class="company">of an Ecommerce company</p>
+            <blockquote class="quote">
+                "They brought ground-level expertise in goods transportation services, and their reliable driver-partner allocation ensured a seamless transportation experience while helping us identify and address inefficiencies."
+            </blockquote>
+        </div>
+
+        <div class="testimonial-card">
+            <p class="role">Logistics Head</p>
+            <p class="company">at a Leading FMCG MNC</p>
+            <blockquote class="quote">
+                "Porter Enterprise sets the standard for reliable logistics services. Their city-wide reach and dedicated account managers ensure our goods are handled with care and efficiency."
+            </blockquote>
+        </div>
+
+    </div>
+</div>
+
+
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-col branding-col">
+            <h3 class="footer-logo">PORTER<sup>®</sup></h3>
+            <hr class="footer-divider">
+
+            <p class="follow-text">Follow us on</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M14 11.5h2.5l-.475 2.5H14v7h-3v-7h-2v-2.5h2v-1.5c0-2.31 1.185-3.5 4-3.5h2v3h-2c-.93 0-1.5.57-1.5 1.5v1.5z"/></svg>
+                </a>
+                <a href="#" aria-label="Twitter" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M22.46 6c-.77.35-1.59.58-2.45.69.88-.53 1.54-1.37 1.85-2.36-.83.49-1.74.84-2.7.92-.78-.83-1.89-1.35-3.13-1.35-2.36 0-4.3 1.94-4.3 4.3 0 .34.04.67.11.99-3.57-.18-6.72-1.89-8.83-4.48-.37.64-.58 1.38-.58 2.16 0 1.49.76 2.81 1.91 3.58-.71-.02-1.37-.2-1.95-.5v.05c0 2.1 1.5 3.86 3.5 4.25-.37.1-.76.15-1.16.15-.28 0-.56-.03-.83-.07.56 1.74 2.17 3.01 4.1 3.05-1.48 1.16-3.34 1.86-5.38 1.86-.35 0-.7-.02-1.04-.06 1.93 1.25 4.2 2 6.67 2 8.04 0 12.43-6.67 12.43-12.43 0-.19-.01-.39-.02-.58.85-.61 1.58-1.38 2.17-2.26z"/></svg>
+                </a>
+                <a href="#" aria-label="Instagram" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2c3.27 0 3.65.01 4.93.07 1.25.06 2.16.22 2.94.51.78.3 1.42.74 2.06 1.38.64.64 1.08 1.28 1.38 2.06.29.78.45 1.69.51 2.94.06 1.28.07 1.66.07 4.93s-.01 3.65-.07 4.93c-.06 1.25-.22 2.16-.51 2.94-.3.78-.74 1.42-1.38 2.06-.64.64-1.28 1.08-2.06 1.38-.78.29-1.69.45-2.94.51-1.28.06-1.66.07-4.93.07s-3.65-.01-4.93-.07c-1.25-.06-2.16-.22-2.94-.51-.78-.3-1.42-.74-2.06-1.38-.64-.64-1.08-1.28-1.38-2.06-.29-.78-.45-1.69-.51-2.94-.06-1.28-.07-1.66-.07-4.93s.01-3.65.07-4.93c.06-1.25.22-2.16.51-2.94.3-.78.74-1.42 1.38-2.06.64-.64 1.28-1.08 2.06-1.38.78-.29 1.69-.45 2.94-.51 1.28-.06 1.66-.07 4.93-.07zM12 4.5c-4.14 0-7.5 3.36-7.5 7.5s3.36 7.5 7.5 7.5 7.5-3.36 7.5-7.5-3.36-7.5-7.5-7.5zm5.5 1.9c0 .7-.57 1.27-1.27 1.27s-1.27-.57-1.27-1.27.57-1.27 1.27-1.27 1.27.57 1.27 1.27zM12 8.3c-2.04 0-3.7 1.66-3.7 3.7s1.66 3.7 3.7 3.7 3.7-1.66 3.7-3.7-1.66-3.7-3.7-3.7z"/></svg>
+                </a>
+                <a href="#" aria-label="LinkedIn" class="social-icon">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M16 8v.001c0 2.2-1.8 4-4 4s-4-1.8-4-4v-.001c0-2.2 1.8-4 4-4s4 1.8 4 4zM8 12.5h8v.5c0 1.9-1.4 3.5-3.5 3.5h-1c-2.1 0-3.5-1.6-3.5-3.5v-.5zM12 2c5.5 0 10 4.5 10 10s-4.5 10-10 10-10-4.5-10-10 4.5-10 10-10z"/></svg>
+                </a>
+            </div>
+
+            <div class="app-download-area">
+                <div class="app-cta">
+                    <div class="app-icon">
+                        </div>
+                    <div>
+                        <p class="download-text">Download our app now!</p>
+                        <p class="scan-text">Scan the QR Code to download</p>
+                    </div>
+                </div>
+                <div class="qr-code-placeholder">
+                    </div>
+            </div>
+        </div>
+
+        <div class="footer-col links-col">
+            <h4 class="col-title">Company</h4>
+            <ul class="link-list">
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+
+            <h4 class="col-title">Quick Links</h4>
+            <ul class="link-list">
+                <li><a href="enterprise">API Integrations</a></li>
+                <li><a href="intercity">InterCity Courier</a></li>
+                <li><a href="packers">Packers & Movers</a></li>
+                <li><a href="bike">Two Wheelers</a></li>
+                <li><a href="truck">Trucks</a></li>
+                <li><a href="#">Insurance FAQs</a></li>
+                <li><a href="enterprise">Porter Enterprise</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col support-col">
+            <h4 class="col-title">Support</h4>
+            <ul class="link-list">
+                <li><a href="#">Contact Us</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Terms of Service - SSI</a></li>
+                <li><a href="#">Driver Partner Terms & Conditions</a></li>
+                <li><a href="#">Zero Tolerance Policy</a></li>
+            </ul>
+
+            <h4 class="col-title">Countries</h4>
+            <ul class="link-list">
+                <li>United Arab Emirates</li>
+                <li>Turkey</li>
+                <li>Bangladesh</li>
+            </ul>
+        </div>
+
+        <div class="footer-col cities-col">
+            <h4 class="col-title">Domestic Cities</h4>
+            <ul class="city-list">
+                <li>Delhi NCR</li>
+                <li>Hyderabad</li>
+                <li>Bangalore</li>
+                <li>Mumbai</li>
+                <li>Vadodara</li>
+                <li>Chandigarh</li>
+                <li>Jaipur</li>
+                <li>Chennai</li>
+                <li>Kolkata</li>
+                <li>Indore</li>
+                <li>Ahmedabad</li>
+                <li>Surat</li>
+                <li>Nagpur</li>
+                <li>Lucknow</li>
+                <li>Pune</li>
+                <li>Coimbatore</li>
+                <li>Kochi</li>
+                <li>Ludhiana</li>
+                <li>Nashik</li>
+                <li>Kanpur</li>
+                <li>Visakhapatnam</li>
+                <li>Trivandrum</li>
+            </ul>
+        </div>
+    </div>
+</footer>
+
