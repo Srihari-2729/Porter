@@ -55,3 +55,4 @@ class AdminBikeBookingDetailView(APIView):
         booking = get_object_or_404(BikeBooking, pk=pk)
         booking.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
